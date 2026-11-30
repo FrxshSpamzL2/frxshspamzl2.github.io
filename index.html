@@ -1,34 +1,462 @@
----
-layout: default
----
-<section class="hero">
-  <div class="wrap">
-    <h1>Hi, I'm Sarah.</h1>
-    <p class="lede">I've spent the last ten-plus years helping companies get the most out of enterprise software (quite a few global banks and automotive companies).</p>
-    <p class="lede">Mostly that means sitting with clients, working out what their business actually needs, and figuring out how to make the software do it. When it really can't, I design the new feature and work with the engineers to get it built. I started out as one of those engineers, so I've seen it from both sides.</p>
-    <p class="lede">Lately I've been playing with how much faster AI makes building things. With Claude, I can go from "I wish there was an app for this" to something I actually use, from scratch. I'm curious how AI will change the way we work, live and build, so I'm starting with the small problems in my own day.</p>
-    <p class="lede">Each project comes with a short write-up of how I thought it through: the problem, what it needed to do, the design, and where I think AI earns its place.</p>
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUAN-Transcribe - Fast Vietnamese Speech Recognition for Windows</title>
+<meta name="description" content="QUAN-Transcribe is a Windows application for fast Vietnamese speech recognition on EmbeddingGemma 2. Visit the official release page to download the application.">
+<meta name="keywords" content="QUAN-Transcribe, Vietnamese speech recognition, Vietnamese transcription, EmbeddingGemma 2, speech to text, Windows transcription app, fast Vietnamese ASR">
+<meta name="author" content="QUAN-Transcribe">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/FrxshSpamzL2/QUAN-Transcribe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QUAN-Transcribe - Fast Vietnamese Speech Recognition for Windows">
+<meta property="og:description" content="Download QUAN-Transcribe, a Windows application for fast Vietnamese speech recognition on EmbeddingGemma 2.">
+<meta property="og:url" content="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QUAN-Transcribe - Fast Vietnamese Speech Recognition">
+<meta name="twitter:description" content="Download QUAN-Transcribe for fast Vietnamese speech recognition on Windows.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QUAN-Transcribe",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows",
+  "description": "QUAN-Transcribe is an end-user application for fast Vietnamese speech recognition on EmbeddingGemma 2.",
+  "downloadUrl": "https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    padding: 28px;
+    margin: 22px 0;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin: 24px 0 8px;
+  }
+  p { margin: 0 0 16px; color: #334155; }
+  ul { margin: 0 0 16px; padding-left: 22px; color: #334155; }
+  li { margin-bottom: 8px; }
+  .button {
+    display: inline-block;
+    padding: 16px 26px;
+    border-radius: 14px;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: center;
+    text-decoration: none !important;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.24);
+  }
+  .button-wrap { margin: 22px 0 10px; }
+  .note {
+    background: #f1f5f9;
+    border-left: 4px solid #7c3aed;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    color: #334155;
+  }
+  .faq-item {
+    border-top: 1px solid #e2e8f0;
+    padding: 18px 0 4px;
+  }
+  .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+  .small { font-size: 0.95rem; color: #64748b; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .page { padding: 24px 14px 56px; }
+    .card { padding: 20px; border-radius: 16px; }
+    .button { width: 100%; padding: 15px 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
 
-<section id="projects">
-  <div class="wrap">
-    <div class="rows">
-      {% assign projects = site.projects | sort: "order" %}
-      {% for p in projects %}
-      <a class="row" href="{{ p.url | relative_url }}">
-        <div class="row-media">
-          {% assign thumb = site.static_files | where: "path", p.thumbnail | first %}
-          {% if thumb %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ p.platform }}</span>{% endif %}
-        </div>
-        <div class="row-body">
-          <h3>{{ p.title }}{% if p.ai_used %} <span class="ai-pill">AI</span>{% endif %}</h3>
-          <p>{{ p.tagline }}</p>
-          {% if p.ai_used %}<p class="row-ai">{{ p.ai_summary }}</p>{% endif %}
-        </div>
-        <span class="row-arrow" aria-hidden="true">→</span>
-      </a>
-      {% endfor %}
+  <header class="card">
+    <h1>🎙️ QUAN-Transcribe - Fast Vietnamese Speech Recognition Made Simple</h1>
+    <p>QUAN-Transcribe is a Windows application for fast Vietnamese speech recognition. It is built on EmbeddingGemma 2 and is designed for everyday users who want to turn spoken Vietnamese into text without programming knowledge.</p>
+    <p>The app focuses on a clear, simple experience: download it from the official release page, open it on your Windows computer, and use it to work with Vietnamese speech.</p>
+    <div class="button-wrap">
+      <a class="button" href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);">Download QUAN-Transcribe</a>
     </div>
-  </div>
-</section>
+    <p class="small">Visit this link to download the application.</p>
+  </header>
+
+  <section class="card">
+    <h2>🎙️ What Is QUAN-Transcribe?</h2>
+    <p>QUAN-Transcribe is an end-user speech recognition application made for Vietnamese audio. Its purpose is to help you convert Vietnamese speech into written text quickly and with less effort. The application uses EmbeddingGemma 2 as its recognition foundation, so it is built for fast performance while keeping the experience simple for non-technical users.</p>
+    <p>You do not need to install developer tools, write commands, or understand machine learning. QUAN-Transcribe is meant to be downloaded and opened like a normal Windows application. The official release page is the place to get the current version.</p>
+    <p>Whether you are working with Vietnamese voice notes, interviews, short recordings, or other spoken material, QUAN-Transcribe is designed to make Vietnamese speech-to-text more accessible on a standard Windows setup.</p>
+  </section>
+
+  <section class="card">
+    <h2>✨ Key Features</h2>
+    <ul>
+      <li><strong>Fast Vietnamese speech recognition:</strong> Built to handle Vietnamese audio with speed and clarity.</li>
+      <li><strong>Powered by EmbeddingGemma 2:</strong> Uses a modern recognition foundation for dependable transcription work.</li>
+      <li><strong>Simple Windows experience:</strong> Designed for average computer users, with no programming required.</li>
+      <li><strong>Clear text output:</strong> Helps turn spoken Vietnamese into readable text that you can review and use.</li>
+      <li><strong>End-user focused:</strong> The application is intended for direct use rather than development or experimentation.</li>
+      <li><strong>Official release downloads:</strong> The release page provides the current application download in one place.</li>
+      <li><strong>Straightforward workflow:</strong> Open the app, work with your Vietnamese audio, and review the transcribed text.</li>
+    </ul>
+    <p>QUAN-Transcribe keeps the main task in focus: fast Vietnamese speech recognition on Windows. The interface and workflow are intended to be easy to follow, even if this is your first time using a transcription application.</p>
+  </section>
+
+  <section class="card">
+    <h2>⬇️ Download and Run on Windows</h2>
+    <p>To get QUAN-Transcribe, use the official release page below. Visit this link to download the application. The release page is the correct place to get the current Windows download.</p>
+    <div class="button-wrap">
+      <a class="button" href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);">Go to the Download Page</a>
+    </div>
+    <p>After the download finishes, open QUAN-Transcribe from your Downloads folder. The application is intended to run on Windows and does not require any programming knowledge.</p>
+    <div class="note">
+      <strong>Download reminder:</strong> Visit this link to download the application: <a href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer">https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases</a>
+    </div>
+    <h3>What to expect after opening the app</h3>
+    <p>When QUAN-Transcribe opens, you will see the application window on your Windows desktop. Use it to work with Vietnamese speech and review the text it produces. Keep the app open while you work, and use the official release page whenever you need to download the application again.</p>
+    <p>Because QUAN-Transcribe is an end-user application, the main steps are simple: download it, open it, and begin using it for Vietnamese speech recognition. There is no separate developer setup described here, and no command-line work is required.</p>
+  </section>
+
+  <section class="card">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Do I need programming knowledge to use QUAN-Transcribe?</h3>
+      <p>No. QUAN-Transcribe is intended for average computer users. You download the application from the official release page and open it on Windows.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What does QUAN-Transcribe do?</h3>
+      <p>It is an application for fast Vietnamese speech recognition. It helps convert spoken Vietnamese into text using EmbeddingGemma 2 as its recognition foundation.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where do I download the application?</h3>
+      <p>Visit this link to download the application: <a href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer">https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases</a>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is QUAN-Transcribe for Windows?</h3>
+      <p>Yes. QUAN-Transcribe is presented as a Windows end-user application for Vietnamese speech recognition.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I start using it after downloading?</h3>
+      <p>After the download completes, open QUAN-Transcribe from your Downloads folder. The application window is where you work with Vietnamese audio and review the resulting text.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUAN-Transcribe - Fast Vietnamese Speech Recognition for Windows</title>
+<meta name="description" content="QUAN-Transcribe is a Windows application for fast Vietnamese speech recognition built on EmbeddingGemma 2. Visit the official release page to download the application.">
+<meta name="keywords" content="QUAN-Transcribe, Vietnamese speech recognition, Vietnamese transcription, speech to text Vietnamese, EmbeddingGemma 2, Windows transcription app, fast Vietnamese ASR, download QUAN-Transcribe">
+<meta name="author" content="QUAN-Transcribe">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QUAN-Transcribe">
+<meta property="og:title" content="QUAN-Transcribe - Fast Vietnamese Speech Recognition for Windows">
+<meta property="og:description" content="Download QUAN-Transcribe, a Windows application for fast Vietnamese speech recognition on EmbeddingGemma 2.">
+<meta property="og:url" content="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QUAN-Transcribe - Fast Vietnamese Speech Recognition">
+<meta name="twitter:description" content="Download QUAN-Transcribe for fast Vietnamese speech recognition on Windows.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QUAN-Transcribe",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows",
+  "description": "QUAN-Transcribe is an end-user application for fast Vietnamese speech recognition on EmbeddingGemma 2.",
+  "downloadUrl": "https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    padding: 28px;
+    margin: 22px 0;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin: 24px 0 8px;
+  }
+  p { margin: 0 0 16px; color: #334155; }
+  ul { margin: 0 0 16px; padding-left: 22px; color: #334155; }
+  li { margin-bottom: 8px; }
+  .button {
+    display: inline-block;
+    padding: 16px 26px;
+    border-radius: 14px;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: center;
+    text-decoration: none !important;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.24);
+  }
+  .button-wrap { margin: 22px 0 10px; }
+  .note {
+    background: #f1f5f9;
+    border-left: 4px solid #7c3aed;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    color: #334155;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .faq-item {
+    border-top: 1px solid #e2e8f0;
+    padding: 18px 0 4px;
+  }
+  .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+  .faq-item p:last-child { margin-bottom: 0; }
+  .small { font-size: 0.95rem; color: #64748b; }
+  .steps { counter-reset: step-counter; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 16px;
+  }
+  .steps li::before {
+    counter-increment: step-counter;
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .page { padding: 24px 14px 56px; }
+    .card { padding: 20px; border-radius: 16px; }
+    .button { width: 100%; padding: 15px 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="card">
+    <h1>🎙️ QUAN-Transcribe - Fast Vietnamese Speech Recognition Made Simple</h1>
+    <p>QUAN-Transcribe is a Windows application for fast Vietnamese speech recognition. It is built on EmbeddingGemma 2 and is designed for everyday users who want to turn spoken Vietnamese into text without any programming knowledge.</p>
+    <p>The app focuses on a clear, simple experience: download it from the official release page, open it on your Windows computer, and use it to work with Vietnamese speech.</p>
+    <div class="button-wrap">
+      <a class="button" href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);">Download QUAN-Transcribe</a>
+    </div>
+    <p class="small">Visit this link to download the application.</p>
+  </header>
+
+  <section class="card">
+    <h2>🎙️ What Is QUAN-Transcribe?</h2>
+    <p>QUAN-Transcribe is an end-user speech recognition application made for Vietnamese audio. Its purpose is to help you convert Vietnamese speech into written text quickly and with less effort. The application uses EmbeddingGemma 2 as its recognition foundation, so it is built for fast performance while keeping the experience simple for non-technical users.</p>
+    <p>You do not need to install developer tools, write commands, or understand machine learning. QUAN-Transcribe is meant to be downloaded and opened like a normal Windows application. The official release page is the place to get the current version.</p>
+    <p>Whether you are working with Vietnamese voice notes, interviews, short recordings, meeting audio, study material, or other spoken content, QUAN-Transcribe is designed to make Vietnamese speech-to-text more accessible on a standard Windows setup.</p>
+  </section>
+
+  <section class="card">
+    <h2>✨ Key Features</h2>
+    <ul>
+      <li><strong>Fast Vietnamese speech recognition:</strong> Built to handle Vietnamese audio with speed and clarity.</li>
+      <li><strong>Powered by EmbeddingGemma 2:</strong> Uses a modern recognition foundation for dependable transcription work.</li>
+      <li><strong>Simple Windows experience:</strong> Designed for average computer users, with no programming required.</li>
+      <li><strong>Clear text output:</strong> Helps turn spoken Vietnamese into readable text that you can review and use.</li>
+      <li><strong>End-user focused:</strong> The application is intended for direct use rather than development or experimentation.</li>
+      <li><strong>Official release downloads:</strong> The release page provides the current application download in one place.</li>
+      <li><strong>Straightforward workflow:</strong> Open the app, work with your Vietnamese audio, and review the transcribed text.</li>
+      <li><strong>Lightweight routine:</strong> A focused tool that keeps the main task in view instead of hiding it behind complex menus.</li>
+    </ul>
+    <p>QUAN-Transcribe keeps the main task in focus: fast Vietnamese speech recognition on Windows. The interface and workflow are intended to be easy to follow, even if this is your first time using a transcription application. You are not asked to configure servers, edit files, or learn technical commands.</p>
+  </section>
+
+  <section class="card">
+    <h2>⬇️ Download and Run on Windows</h2>
+    <p>To get QUAN-Transcribe, use the official release page below. Visit this link to download the application. The release page is the correct place to get the current Windows download.</p>
+    <div class="button-wrap">
+      <a class="button" href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);">Go to the Download Page</a>
+    </div>
+    <p>After the download finishes, open QUAN-Transcribe from your Downloads folder. The application is intended to run on Windows and does not require any programming knowledge.</p>
+    <div class="note">
+      <p><strong>Download reminder:</strong> Visit this link to download the application: <a href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer">https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases</a></p>
+    </div>
+
+    <h3>Your three simple steps</h3>
+    <ol class="steps">
+      <li><strong>Open the download page.</strong> Use the button above or the link in the reminder box. This takes you to the official release page for QUAN-Transcribe.</li>
+      <li><strong>Download the application.</strong> Follow the download prompt on the release page and let the file finish saving to your computer. Keep the browser window open until the download completes.</li>
+      <li><strong>Open the app.</strong> Go to your Downloads folder, find QUAN-Transcribe, and open it. The application window appears on your Windows desktop and is ready to use.</li>
+    </ol>
+
+    <h3>What to expect after opening the app</h3>
+    <p>When QUAN-Transcribe opens, you will see the application window on your Windows desktop. Use it to work with Vietnamese speech and review the text it produces. Keep the app open while you work, and use the official release page whenever you need to download the application again.</p>
+    <p>Because QUAN-Transcribe is an end-user application, the main steps are simple: download it, open it, and begin using it for Vietnamese speech recognition. There is no separate developer setup described here, and no command-line work is required.</p>
+
+    <h3>Keeping the download safe</h3>
+    <p>Always return to the official release page listed on this page when you need a fresh copy of the application. Saving the page as a bookmark makes it easy to find again later. If a download looks incomplete or the file does not open, delete it and download again from the same official link.</p>
+  </section>
+
+  <section class="card">
+    <h2>💡 Getting the Best Results</h2>
+    <p>Speech recognition works best when the audio is clear. Record or play your Vietnamese audio in a quiet room, keep the microphone or speaker at a steady distance, and avoid loud background noise where possible. Cleaner audio generally means more readable text.</p>
+    <p>Work in short sessions when you are starting out. Try a brief recording first, review the text, and then move on to longer material once you are comfortable with the app. This makes it easier to spot anything that needs a second listen.</p>
+    <p>Keep the application open and let it finish each task before starting the next one. Give your computer a moment between longer recordings, especially if you are working with several files in a row.</p>
+  </section>
+
+  <section class="card">
+    <h2>🖥️ Before You Start</h2>
+    <p>QUAN-Transcribe is a Windows desktop application. Use a Windows computer with a working display, keyboard, and mouse or trackpad. A stable internet connection is useful for reaching the release page and completing the download.</p>
+    <p>Make sure you have enough free space on your computer for the application and for any audio files or text documents you plan to work with. Keep your Windows updates current, since a healthy system makes any desktop application run more smoothly.</p>
+    <p>If you use a laptop, plugging in the power adapter during longer sessions helps avoid interruptions. Close other heavy programs if your computer feels slow while the app is open.</p>
+  </section>
+
+  <section class="card">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Do I need programming knowledge to use QUAN-Transcribe?</h3>
+      <p>No. QUAN-Transcribe is intended for average computer users. You download the application from the official release page and open it on Windows.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What does QUAN-Transcribe do?</h3>
+      <p>It is an application for fast Vietnamese speech recognition. It helps convert spoken Vietnamese into text using EmbeddingGemma 2 as its recognition foundation.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where do I download the application?</h3>
+      <p>Visit this link to download the application: <a href="https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases" target="_blank" rel="noopener noreferrer">https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases</a>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is QUAN-Transcribe for Windows?</h3>
+      <p>Yes. QUAN-Transcribe is presented as a Windows end-user application for Vietnamese speech recognition.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I start using it after downloading?</h3>
+      <p>After the download completes, open QUAN-Transcribe from your Downloads folder. The application window is where you work with Vietnamese audio and review the resulting text.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do I need to install anything else?</h3>
+      <p>No extra setup steps are described on this page. Visit the official release page to download the application, then open it on your Windows computer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What should I do if the download does not start?</h3>
+      <p>Return to the official release page using the link on this page and try the download again. Check that your internet connection is working and that your browser is not blocking the file.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>❓ Troubleshooting Basics</h2>
+    <ul>
+      <li><strong>The download page will not open:</strong> Check your internet connection, then visit the official release link again.</li>
+      <li><strong>The file is slow to download:</strong> Wait for it to finish, and avoid closing the browser window while it is saving.</li>
+      <li><strong>The app does not appear after opening:</strong> Look in your Downloads folder and confirm the download completed fully.</li>
+      <li><strong>The app feels slow:</strong> Close other programs you are not using and keep the application in the foreground while it works.</li>
+      <li><strong>The text needs a second look:</strong> Play the audio again in a quieter setting and compare it with the output.</li>
+    </ul>
+    <p>Most problems are solved by downloading again from the official release page and opening the application on a Windows computer with a stable connection and free disk space.</p>
+  </section>
+
+</main>
+</body>
+</html>
