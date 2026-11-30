@@ -1,6 +1,6 @@
 ---
 title: "Wardrobe"
-tagline: "A mobile wardrobe that tags my clothes on the phone and calls Claude only when real reasoning is needed."
+tagline: "A mobile wardrobe to help improve my outfits, and reduce fashion waste and money from unnecessary purchases."
 order: 1
 status: "Personal build · not on a store"
 platform: "Android"
