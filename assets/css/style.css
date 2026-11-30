@@ -143,3 +143,4 @@ blockquote.todo::before { content: "✎ To fill in — delete this box when done
   .row-body p { font-size: .9rem; }
   .row-body p.row-ai { font-size: .82rem; }
 }
+.hero p.lede { max-width: none; font-size: 1.15rem; }
