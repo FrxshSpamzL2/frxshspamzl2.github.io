@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.tagline | default: site.description | strip_newlines | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.author }}</a>
+      <nav>
+        <a href="{{ '/' | relative_url }}#work">Work</a>
+        <a href="{{ '/' | relative_url }}#approach">Approach</a>
+        <a href="{{ '/' | relative_url }}#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p>{{ site.author }} · {{ site.role }} · {{ site.location }}</p>
+      <p>
+        <a href="mailto:{{ site.email }}">Email</a> ·
+        <a href="{{ site.linkedin }}">LinkedIn</a> ·
+        <a href="https://github.com/{{ site.github }}">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Renders ```mermaid code blocks as diagrams -->
+  <script type="module">
+    const blocks = document.querySelectorAll('code.language-mermaid');
+    if (blocks.length) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      blocks.forEach(code => {
+        const div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = code.textContent;
+        const pre = code.closest('pre') || code;
+        (pre.closest('.highlighter-rouge') || pre).replaceWith(div);
+      });
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'Inter, sans-serif' });
+      await mermaid.run();
+    }
+  </script>
+</body>
+</html>

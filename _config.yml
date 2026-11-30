@@ -1,0 +1,41 @@
+# ── Site settings ──────────────────────────────────────────────
+# Change these to your own details. Everything else reads from here.
+title: "Sarah — Solution Papers"
+author: "Sarah [Surname]"
+role: "Solutions Architect · AI builder"
+location: "London"
+description: >-
+  Apps I've designed and built for myself, written up the way I'd write up a
+  client solution: discovery, requirements, options, architecture — and the
+  specific points where I chose to use AI, and where I chose not to.
+email: "you@example.com"              # TODO
+linkedin: "https://www.linkedin.com/in/your-handle"   # TODO
+github: "sarahstudios"
+
+# If this repo is named <username>.github.io leave baseurl empty.
+# If it's a project repo (e.g. github.com/you/portfolio) set baseurl: "/portfolio"
+baseurl: ""
+url: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  toc_levels: 2..2
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: case-study
+
+exclude:
+  - README.md
+  - _templates
+  - preview

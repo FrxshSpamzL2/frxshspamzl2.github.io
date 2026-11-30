@@ -1,0 +1,31 @@
+{% assign d = include.demo %}
+{% if d %}
+{% comment %} Only show media files that actually exist in the repo, so a missing file shows a placeholder instead of a broken player. {% endcomment %}
+{% assign video = site.static_files | where: "path", d.video | first %}
+{% assign gif = site.static_files | where: "path", d.gif | first %}
+{% assign poster = site.static_files | where: "path", d.poster | first %}
+<section class="demo" aria-label="Demo">
+  <div class="phone">
+    {% if video %}
+      <video src="{{ d.video | relative_url }}" {% if poster %}poster="{{ d.poster | relative_url }}"{% endif %}
+             autoplay muted loop playsinline controls preload="metadata"></video>
+    {% elsif gif %}
+      <img src="{{ d.gif | relative_url }}" alt="Screen recording of {{ page.title }}" loading="lazy">
+    {% else %}
+      <div class="phone-placeholder">Demo recording<br>coming soon</div>
+    {% endif %}
+  </div>
+  <div class="demo-side">
+    <h2>See it working</h2>
+    <p>{{ d.caption | default: "Recorded on a real device. The app isn't on a store yet, so the recording is the quickest way to see it." }}</p>
+    <ul class="demo-links">
+      {% if d.live and d.live != "" %}<li><a class="btn" href="{{ d.live }}">Open live app ↗</a></li>{% endif %}
+      {% if d.apk and d.apk != "" %}<li><a class="btn btn-ghost" href="{{ d.apk }}">Download Android APK</a></li>{% endif %}
+      {% if d.repo and d.repo != "" %}<li><a class="btn btn-ghost" href="{{ d.repo }}">Source code ↗</a></li>{% endif %}
+    </ul>
+    {% if d.apk and d.apk != "" %}
+    <p class="small">The APK is a debug/sideload build for Android, hosted on GitHub Releases{% if d.apk_sha256 and d.apk_sha256 != "" %} (SHA-256: <code>{{ d.apk_sha256 | truncate: 19 }}</code>){% endif %}. You'll need to allow installs from unknown sources. {{ d.apk_note }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

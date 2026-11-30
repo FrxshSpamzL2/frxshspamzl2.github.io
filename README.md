@@ -1,0 +1,44 @@
+# Solution-paper portfolio (GitHub Pages)
+
+A Jekyll site that GitHub Pages builds for you. No local install needed: edit Markdown, push, done.
+
+## 1. Publish it (10 minutes)
+
+1. On GitHub, create a **public** repo named exactly `YOUR-USERNAME.github.io`.
+   - Already hosting the Scroll Bureau privacy policy at that address? Keep that file in this repo at the **same path** so the Play Store link doesn't break (Play rejects redirects).
+2. Upload everything in this folder to the repo (drag-and-drop on github.com works, or `git push`).
+3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → `main` / `root` → Save.
+4. Wait about a minute, then open `https://YOUR-USERNAME.github.io`.
+5. Edit `_config.yml`: your name, email, LinkedIn, GitHub username.
+
+## 2. Writing a case study
+
+- Each app is one Markdown file in `_projects/`. Copy `_templates/case-study-template.md` to start a new one.
+- The front matter (between the `---` lines) drives the header, document-control table, demo panel and home-page card.
+- Callout boxes: put one of these on the line straight after a `>` blockquote:
+  - `{: .ai-decision }` — terracotta box, "AI decision point"
+  - `{: .not-ai }` — teal box, "Deliberately not AI"
+  - `{: .todo }` — yellow box. **Delete all of these before you share the link.**
+- Diagrams: a ```` ```mermaid ```` code block renders as a diagram.
+- `order:` sets the position on the home page.
+
+Before sharing, search the repo for `TODO` to check nothing is left.
+
+## 3. Adding demo media
+
+Put files in `assets/media/<app>/` using the paths in each project's front matter (`demo.mp4`, `poster.png`, `thumb.png`, or `demo.gif`). A missing file shows a "coming soon" placeholder instead of a broken player.
+
+- **Prefer MP4 over GIF.** It's often 10× smaller and sharper. Record on the phone (Android's built-in screen recorder), then compress:
+  `ffmpeg -i raw.mp4 -vf "scale=720:-2" -c:v libx264 -crf 28 -preset veryfast -an demo.mp4`
+- Aim for under 10 MB and 20–40 seconds: one happy-path journey, ideally showing the AI moment.
+- `poster.png` is the still shown before the video plays; `thumb.png` is the home-page card image (16:10 crop).
+
+## 4. Offering the APK (optional)
+
+Don't commit APKs to the repo. Use **GitHub Releases** instead:
+
+1. Repo → **Releases → Draft a new release** → tag e.g. `wardrobe-v0.1` → attach the `.apk`.
+2. Copy the asset's download URL into `demo.apk:` in that project's front matter.
+3. Optional: add the checksum (`sha256sum app.apk` / PowerShell `Get-FileHash app.apk`) to `apk_sha256:`.
+
+**Before you publish an APK:** make sure no API keys are compiled into it (anyone can unzip an APK and read them). Your AI calls should go through a server-side proxy such as a Supabase Edge Function. Use a release build, not one that points at dev endpoints. Treat the video as the main demo: most reviewers won't sideload an app.
