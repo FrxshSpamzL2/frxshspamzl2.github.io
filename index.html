@@ -13,24 +13,20 @@ layout: default
 
 <section id="projects">
   <div class="wrap">
-    <div class="grid">
+    <div class="rows">
       {% assign projects = site.projects | sort: "order" %}
       {% for p in projects %}
-      <a class="card" href="{{ p.url | relative_url }}">
-        <div class="card-media">
+      <a class="row" href="{{ p.url | relative_url }}">
+        <div class="row-media">
           {% assign thumb = site.static_files | where: "path", p.thumbnail | first %}
-          {% if thumb %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}{{ p.platform }}{% endif %}
+          {% if thumb %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ p.platform }}</span>{% endif %}
         </div>
-        <div class="card-body">
-          <h3>{{ p.title }}</h3>
+        <div class="row-body">
+          <h3>{{ p.title }}{% if p.ai_used %} <span class="ai-pill">AI</span>{% endif %}</h3>
           <p>{{ p.tagline }}</p>
-          {% if p.ai_used %}
-          <div class="ai-note">
-            <span class="ai-pill">AI-integrated</span>
-            <span>{{ p.ai_summary }}</span>
-          </div>
-          {% endif %}
+          {% if p.ai_used %}<p class="row-ai">{{ p.ai_summary }}</p>{% endif %}
         </div>
+        <span class="row-arrow" aria-hidden="true">→</span>
       </a>
       {% endfor %}
     </div>

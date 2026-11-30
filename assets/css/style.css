@@ -123,3 +123,23 @@ blockquote.todo::before { content: "✎ To fill in — delete this box when done
 .paper-body + .demo { margin-top: 56px; }
 .hero p.lede + p.lede { margin-top: -0.4em; }
 .ai-note { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; color: var(--accent); }
+
+/* ── Project rows (home page) ─────────────────────── */
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.row { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.row:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(40,30,20,.07); border-color: #d6cfc2; }
+.row-media { aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, #efe6da, #e2ddd3); display: grid; place-items: center; color: var(--muted); font-size: .85rem; }
+.row-media img { width: 100%; height: 100%; object-fit: cover; }
+.row-body h3 { margin: 0 0 6px; font-size: 1.35rem; }
+.row-body h3 .ai-pill { font-family: var(--sans); font-size: .7rem; vertical-align: 3px; margin-left: 4px; }
+.row-body p { margin: 0; color: #4a4741; font-size: .98rem; max-width: 60ch; }
+.row-body p.row-ai { margin-top: 8px; color: var(--accent); font-size: .9rem; }
+.row-arrow { color: var(--muted); font-size: 1.3rem; padding-right: 10px; transition: transform .15s, color .15s; }
+.row:hover .row-arrow { transform: translateX(4px); color: var(--accent); }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 10px; align-items: start; }
+  .row-arrow { display: none; }
+  .row-body h3 { font-size: 1.1rem; }
+  .row-body p { font-size: .9rem; }
+  .row-body p.row-ai { font-size: .82rem; }
+}
