@@ -25,21 +25,24 @@ demo:
 * TOC
 {:toc}
 
-## 1. Executive summary
-## 2. Business context & problem statement
-## 3. Requirements gathering
-### Stakeholders & personas
-### User stories
-### Non-functional requirements
-## 4. Options considered
-## 5. Solution architecture
-## 6. AI decision points
+## 1. Problem
+## 2. Requirements
 
-> **Decision.** Why this, what the alternative was, cost/risk controls.
+| ID | Requirement | Type | Priority |
+|---|---|---|---|
+| R-01 | | Functional | Must |
+| R-02 | | Non-functional | Should |
+| R-03 | | | Could |
+| R-04 | | | Won't |
+
+## 3. Architecture
+## 4. Solution design
+## 5. AI integration
+
+> **Decision.** What the model does, what the alternative was, and how cost and risk are controlled.
 {: .ai-decision }
 
 > **Where I deliberately didn't use AI.** And why plain code was better.
 {: .not-ai }
 
-## 7. Risks, testing & evaluation
-## 8. Outcome, lessons & next steps
+<!-- The demo video/GIF appears automatically at the bottom, from the demo: settings above. -->

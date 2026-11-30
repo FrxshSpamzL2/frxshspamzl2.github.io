@@ -3,10 +3,10 @@ layout: default
 ---
 <article class="paper">
   <div class="wrap">
-    <a class="back" href="{{ '/' | relative_url }}#work">← All solution papers</a>
+    <a class="back" href="{{ '/' | relative_url }}#work">← All projects</a>
 
     <header class="paper-head">
-      <p class="eyebrow">Solution paper{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
+      <p class="eyebrow">Project{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
       <h1>{{ page.title }}</h1>
       <p class="tagline">{{ page.tagline }}</p>
     </header>
@@ -19,10 +19,10 @@ layout: default
       {% if page.ai_used %}<tr><th>AI used for</th><td colspan="3">{{ page.ai_summary }}</td></tr>{% endif %}
     </table>
 
-    {% include demo.html demo=page.demo %}
-
     <div class="paper-body">
       {{ content }}
     </div>
+
+    {% include demo.html demo=page.demo %}
   </div>
 </article>

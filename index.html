@@ -3,29 +3,14 @@ layout: default
 ---
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">{{ site.role }} · {{ site.location }}</p>
-    <h1>Solution papers for the apps I build for myself.</h1>
+    <p class="eyebrow">{{ site.author }} · Personal projects</p>
+    <h1>Apps I've built for fun, and the thinking behind them.</h1>
     <p class="lede">{{ site.description }}</p>
   </div>
 </section>
 
-<section id="approach">
+<section id="projects">
   <div class="wrap">
-    <h2>How each paper is written</h2>
-    <p>I treat myself as the client. Every write-up follows the same shape I'd use on an enterprise engagement, so you can see the thinking, not just the screens.</p>
-    <ol class="approach">
-      <li><strong>Discovery</strong><span>The problem, who has it, and what "better" looks like.</span></li>
-      <li><strong>Requirements</strong><span>User stories, functional and non-functional requirements, prioritised with MoSCoW.</span></li>
-      <li><strong>Options &amp; architecture</strong><span>What I considered, what I chose, and the trade-offs.</span></li>
-      <li><strong>AI decision points</strong><span>Where a model earns its place, where plain code is better, and how cost and risk are controlled.</span></li>
-      <li><strong>Outcome &amp; lessons</strong><span>What shipped, what I'd change, what's next.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <h2>Work</h2>
     <div class="grid">
       {% assign projects = site.projects | sort: "order" %}
       {% for p in projects %}

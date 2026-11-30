@@ -17,44 +17,34 @@ demo:
 * TOC
 {:toc}
 
-## 1. Executive summary
+## 1. Problem
 
-An Android app built on a simple premise: time is money and money is time. An hour spent scrolling is an hour of wages thrown away. Putting a price on it is meant to make people pause before they open the feed again.
+Time is money and money is time. An hour spent scrolling is an hour of wages thrown away. Screen-time reports show minutes, and people ignore them. Putting a price on that time is meant to make people stop and think before opening the feed again.
 
-## 2. Business context & problem statement
-
-> Why does a money framing work better than a screen-time number? (Phone screen-time reports already exist and people ignore them.) Any research or personal observation that backs this up?
+> Why does a money figure work better than a minutes figure? Add any research or your own experience that backs this up.
 {: .todo }
 
-## 3. Requirements gathering
+## 2. Requirements
 
-### User stories
+| ID | Requirement | Type | Priority |
+|---|---|---|---|
+| R-01 | Set my own hourly value | Functional | *TODO* |
+| R-02 | See what today's scrolling has "cost" me | Functional | *TODO* |
+| R-03 | Publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
+| R-04 | *TODO: what usage data is read, and where it's stored* | Non-functional | |
+| R-05 | *TODO* | | Won't |
 
-| ID | As a… | I want to… | So that… | Priority |
-|---|---|---|---|---|
-| US-01 | user | set my hourly value | the cost reflects my own time | *TODO* |
-| US-02 | user | see what today's scrolling has "cost" me | *TODO* | |
+## 3. Architecture
 
-### Non-functional & compliance requirements
-
-| ID | Requirement | How it's met |
-|---|---|---|
-| NFR-01 | Publicly hosted privacy policy for the Play Store listing | Hosted on GitHub Pages. Play requires the content to be served directly, without redirects |
-| NFR-02 | *TODO: what usage data is read, and where it's stored* | |
-
-## 4. Options considered
-## 5. Solution architecture
-
-> Which Android API gives you scroll/usage time, and what permission does it need? A permissions table is a strong, reassuring detail for a privacy-sensitive app.
+> Which Android API gives you scroll or usage time, and what permission does it need? A short permissions table reassures people for an app that reads usage data.
 {: .todo }
 
-## 6. AI decision points
+## 4. Solution design
 
-> **No AI in this app, and that's deliberate.** *TODO: say why. e.g. the core is arithmetic on usage data: deterministic, private, works offline, costs nothing to run. A model would add cost and send personal usage data off the phone for no gain.*
+> Key design choices: how usage is measured, how the money figure is calculated and shown, and the go-to-market work (Play Store descriptions and the privacy policy hosted on GitHub Pages).
+{: .todo }
+
+## 5. AI integration
+
+> **No AI in this app, on purpose.** *TODO: say why, e.g. the core is simple maths on usage data. That's predictable, private, works offline and costs nothing to run. A model would add cost and send personal usage data off the phone for no benefit.*
 {: .not-ai }
-
-## 7. Risks, testing & evaluation
-## 8. Outcome, lessons & next steps
-
-> Include the go-to-market work: writing the Play Store short and full descriptions, meeting the privacy-policy requirement. That's real product delivery, not just code.
-{: .todo }

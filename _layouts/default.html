@@ -15,9 +15,8 @@
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.author }}</a>
       <nav>
-        <a href="{{ '/' | relative_url }}#work">Work</a>
-        <a href="{{ '/' | relative_url }}#approach">Approach</a>
-        <a href="{{ '/' | relative_url }}#contact">Contact</a>
+        <a href="{{ '/' | relative_url }}#projects">Projects</a>
+        <a class="nav-cta" href="#contact">Get in touch</a>
       </nav>
     </div>
   </header>
@@ -28,10 +27,10 @@
 
   <footer class="site-footer" id="contact">
     <div class="wrap">
-      <p>{{ site.author }} · {{ site.role }} · {{ site.location }}</p>
+      <p>{{ site.author }}</p>
       <p>
-        <a href="mailto:{{ site.email }}">Email</a> ·
-        <a href="{{ site.linkedin }}">LinkedIn</a> ·
+        {% if site.email %}<a href="mailto:{{ site.email }}">Email</a> · {% endif %}
+        {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a> · {% endif %}
         <a href="https://github.com/{{ site.github }}">GitHub</a>
       </p>
     </div>

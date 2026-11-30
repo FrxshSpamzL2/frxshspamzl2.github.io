@@ -1,6 +1,6 @@
 ---
 title: "Ta-me-gotchi"
-tagline: "A health and fitness for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
+tagline: "A health and fitness tracker for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
 order: 4
 status: "Personal build · not on a store"
 platform: "TODO"
@@ -16,21 +16,29 @@ demo:
 * TOC
 {:toc}
 
-## 1. Executive summary
-## 2. Business context & problem statement
-## 3. Requirements gathering
-## 4. Options considered
-## 5. Solution architecture
-## 6. AI decision points
+## 1. Problem
 
-> **Nutrition info and tailored plans → LLM.** *TODO: which model, and how the prompt is structured. Do you ask for structured JSON output so the app can feed the pet's state?*
+> Why a Tamagotchi-style tracker? What doesn't work for you about ordinary fitness apps?
+{: .todo }
+
+## 2. Requirements
+
+| ID | Requirement | Type | Priority |
+|---|---|---|---|
+| R-01 | Get nutrition information for what I eat | Functional | *TODO* |
+| R-02 | Get a health plan tailored to me | Functional | *TODO* |
+| R-03 | AI advice stays safe and sensible | Non-functional | Must |
+| R-04 | *TODO* | | Won't |
+
+## 3. Architecture
+## 4. Solution design
+## 5. AI integration
+
+> **Nutrition information and tailored plans → LLM.** *TODO: which model, and how the prompt is set up. Do you ask for structured JSON so the app can update the pet's state?*
 {: .ai-decision }
 
-> **Guardrails for health advice.** This is the section interviewers will look at hardest. *TODO: what stops the model giving unsafe advice (extreme calorie targets, medical claims)? System-prompt constraints, output validation, a disclaimer, hard limits in code?*
+> **Guardrails for health advice.** This is the part interviewers will look at hardest. *TODO: what stops the model giving unsafe advice, like extreme calorie targets or medical claims? Instructions in the system prompt, checks on the output, a disclaimer, hard limits in code?*
 {: .ai-decision }
 
-> **Where I deliberately didn't use AI.** *TODO: e.g. the pet's health score is a deterministic formula, so it's predictable and testable.*
+> **Where I deliberately didn't use AI.** *TODO: e.g. the pet's health score is a fixed formula, so it's predictable and testable.*
 {: .not-ai }
-
-## 7. Risks, testing & evaluation
-## 8. Outcome, lessons & next steps

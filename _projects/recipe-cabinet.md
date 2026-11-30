@@ -16,18 +16,22 @@ demo:
 * TOC
 {:toc}
 
-## 1. Executive summary
-## 2. Business context & problem statement
-## 3. Requirements gathering
-## 4. Options considered
-## 5. Solution architecture
-## 6. AI decision points
+## 1. Problem
+## 2. Requirements
 
-> **Restyling → LLM; the recipe itself → never.** *TODO: how do you make sure quantities, temperatures and timings survive the rewrite unchanged? e.g. keep them as structured data and only let the model rewrite the prose, or validate the output against the source.*
+| ID | Requirement | Type | Priority |
+|---|---|---|---|
+| R-01 | Store my recipes | Functional | Must |
+| R-02 | Restyle a recipe for printing and gifting | Functional | *TODO* |
+| R-03 | Quantities, temperatures and timings never change when a recipe is restyled | Non-functional | Must |
+| R-04 | *TODO* | | Won't |
+
+## 3. Architecture
+## 4. Solution design
+## 5. AI integration
+
+> **Restyling → LLM; the recipe itself → never.** *TODO: how do you make sure quantities, temperatures and timings survive the rewrite? e.g. keep them as structured data and only let the model rewrite the text, or check the output against the original.*
 {: .ai-decision }
 
 > **Where I deliberately didn't use AI.** *TODO: storage, search, print layout?*
 {: .not-ai }
-
-## 7. Risks, testing & evaluation
-## 8. Outcome, lessons & next steps
