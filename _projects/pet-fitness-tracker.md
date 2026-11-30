@@ -1,6 +1,6 @@
 ---
-title: "TODO: name — virtual-pet fitness tracker"
-tagline: "A health and fitness tracker with a virtual pet that thrives when you do, using an LLM for nutrition information and tailored plans."
+title: "Ta-me-gotchi"
+tagline: "A health and fitness for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
 order: 4
 status: "Personal build · not on a store"
 platform: "TODO"
