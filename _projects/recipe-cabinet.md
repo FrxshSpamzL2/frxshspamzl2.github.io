@@ -3,7 +3,7 @@ title: "Recipe Cabinet"
 tagline: "Stores my recipes and uses an LLM to restyle them into printable, giftable cards."
 order: 5
 status: "Personal build · not on a store"
-platform: "TODO"
+platform: "Web · works across devices"
 revised: 2026-11-30
 stack: ["TODO", "LLM API"]
 ai_used: true

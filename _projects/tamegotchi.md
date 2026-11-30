@@ -3,7 +3,7 @@ title: "Ta-me-gotchi"
 tagline: "A health and fitness tracker for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
 order: 4
 status: "Personal build · not on a store"
-platform: "TODO"
+platform: "Android"
 revised: 2026-11-30
 stack: ["TODO", "LLM API"]
 ai_used: true
