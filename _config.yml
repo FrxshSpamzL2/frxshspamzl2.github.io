@@ -1,15 +1,12 @@
 # ── Site settings ──────────────────────────────────────────────
 # Change these to your own details. Everything else reads from here.
-title: "Sarah — Solution Papers"
-author: "Sarah [Surname]"
-role: "Solutions Architect · AI builder"
-location: "London"
+title: "Sarah's Personal Projects"
+author: "Sarah Kwok"
 description: >-
   Apps I've designed and built for myself, written up the way I'd write up a
-  client solution: discovery, requirements, options, architecture — and the
+  solution paper: discovery, requirements, options, architecture — and the
   specific points where I chose to use AI, and where I chose not to.
-email: "you@example.com"              # TODO
-linkedin: "https://www.linkedin.com/in/your-handle"   # TODO
+linkedin: "https://www.linkedin.com/in/sarahsuiahkwok"
 github: "sarahstudios"
 
 # If this repo is named <username>.github.io leave baseurl empty.
