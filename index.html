@@ -24,10 +24,12 @@ layout: default
         <div class="card-body">
           <h3>{{ p.title }}</h3>
           <p>{{ p.tagline }}</p>
-          <div class="tags">
-            {% if p.ai_used %}<span class="ai-pill">AI-integrated</span>{% endif %}
-            {% for s in p.stack limit:3 %}<span class="tag">{{ s }}</span>{% endfor %}
+          {% if p.ai_used %}
+          <div class="ai-note">
+            <span class="ai-pill">AI-integrated</span>
+            <span>{{ p.ai_summary }}</span>
           </div>
+          {% endif %}
         </div>
       </a>
       {% endfor %}

@@ -7,7 +7,7 @@ platform: "Android"
 revised: 2026-11-30
 stack: ["Claude API", "On-device vision model", "Supabase Edge Functions", "TODO: app framework"]
 ai_used: true
-ai_summary: "Garment tagging (on-device model) and outfit reasoning (Claude, via a rate-limited server-side proxy)"
+ai_summary: "A model on the phone tags each garment from a photo; Claude suggests outfits from the whole wardrobe"
 thumbnail: /assets/media/wardrobe/thumb.png
 demo:
   video: /assets/media/wardrobe/demo.mp4

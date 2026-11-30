@@ -7,7 +7,7 @@ platform: "TODO"
 revised: 2026-11-30
 stack: ["TODO", "LLM API"]
 ai_used: true
-ai_summary: "Rewriting stored recipes in different styles for printing and gifting"
+ai_summary: "An LLM restyles saved recipes into printable, giftable cards"
 thumbnail: /assets/media/recipe-cabinet/thumb.png
 demo:
   gif: /assets/media/recipe-cabinet/demo.gif

@@ -122,3 +122,4 @@ blockquote.todo::before { content: "✎ To fill in — delete this box when done
 .site-header nav a.nav-cta:hover { background: var(--ink); color: #fff; }
 .paper-body + .demo { margin-top: 56px; }
 .hero p.lede + p.lede { margin-top: -0.4em; }
+.ai-note { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; color: var(--accent); }
